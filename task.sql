@@ -25,6 +25,7 @@ CREATE TABLE ProductInventory (
     ProductID INT,
     WarehouseID INT,
     WarehouseAmount INT NOT NULL,
+    UNIQUE (ProductID, WarehouseID),
     FOREIGN KEY (ProductID) REFERENCES Products(ID),
     FOREIGN KEY (WarehouseID) REFERENCES Warehouses(ID)
 );
@@ -34,5 +35,7 @@ INSERT INTO Warehouses (Name, Address, CountryID) VALUES
 ('Kyiv Warehouse', 'Kyiv, Khreshchatyk 1', 1),
 ('Warsaw Warehouse', 'Warsaw, Main St 10', 2);
 INSERT INTO Products (Name) VALUES ('AwersomeProduct'), ('AnotherProduct');
+
 INSERT INTO ProductInventory (ProductID, WarehouseID, WarehouseAmount) VALUES
-(1, 1, 100), (1, 2, 50), (2, 1, 200);
+(1, 1, 100),
+(1, 2, 50);
